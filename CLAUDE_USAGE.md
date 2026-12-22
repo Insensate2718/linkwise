@@ -1,0 +1,27 @@
+# Claude features used to build LinkWise
+
+Tick a feature on the submission form only if this file has a real entry for it. Rows marked "unconfirmed" need the user to confirm the use and add evidence.
+
+| Feature | Used? | What for | Evidence (file / link / screenshot) |
+|---|---|---|---|
+| Claude.ai chat | unconfirmed | Ideation: picked this project from the Claude Showcase review | (chat link) |
+| Claude in Chrome | unconfirmed | Read the Claude Showcase gallery while choosing the project; end-to-end test of the deployed site (H5) | |
+| Claude Code | yes | Built the repo from LINKWISE_BUILD_SPEC.md in the VS Code extension | git history |
+| Claude API | | Link Doctor route (/api/doctor) | app/api/doctor/route.ts |
+| Claude Agent SDK | | link-doctor CLI optimiser | agent/link-doctor.ts |
+| MCP or connectors | | linkwise-mcp server | mcp/server.ts, .mcp.json |
+| Skills | | link-budget-review skill | .claude/skills/ |
+| Claude Design | | UI mockup before build (H2) | |
+| Artifacts / Claude Pages | | Published project explainer page (H6) | |
+| Claude Sheets | | Validation sheet comparing hand calcs vs app (H3) | |
+| Claude Docs | | User guide (H7) | |
+| Claude Slides | | 5-slide demo deck (H8) | |
+| Claude Whiteboard | | Architecture diagram (H4) | |
+| Projects | | claude.ai Project holding this spec + notes (H1) | |
+| Claude Science | | (optional) validation plots vs reference (H9) | |
+| Voice mode | | only if genuinely used | |
+
+## Log
+
+- 2026-12-22 · Claude Code (VS Code extension): read the spec, installed Node.js, scaffolded Next.js 16 + Tailwind + Vitest (P1).
+- 2026-12-22 · Claude Code: wrote the calculation core `lib/linkbudget/` and 50 Vitest tests (§4.6 vectors, validation, sweep, share links, theoretical checks of the uncoded Eb/N0 table). It found and fixed a 0.1° rounding bug in `minElevationForMargin` (P2). Evidence: `npm test`.
