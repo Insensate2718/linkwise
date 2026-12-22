@@ -25,3 +25,5 @@ Tick a feature on the submission form only if this file has a real entry for it.
 
 - 2026-12-22 · Claude Code (VS Code extension): read the spec, installed Node.js, scaffolded Next.js 16 + Tailwind + Vitest (P1).
 - 2026-12-22 · Claude Code: wrote the calculation core `lib/linkbudget/` and 50 Vitest tests (§4.6 vectors, validation, sweep, share links, theoretical checks of the uncoded Eb/N0 table). It found and fixed a 0.1° rounding bug in `minElevationForMargin` (P2). Evidence: `npm test`.
+- 2026-12-22 · Claude Code: created the public GitHub repo with `gh` and pushed.
+- 2026-12-22 · Claude Code: built the web UI (P3): calculator, presets, collapsible inputs with tooltips, results card, Recharts margin chart, sensitivity bars, share links, localStorage, About page. There was no Claude Design mockup and no frontend-design skill in the session, so Claude Code did the design itself. It checked the page in headless Edge via the DevTools protocol (360 px mobile and desktop, light and dark), which caught a share-link restore bug that it then fixed.
