@@ -13,6 +13,7 @@ import {
   type LinkInputs,
   type Preset,
 } from "@/lib/linkbudget";
+import DoctorPanel from "./DoctorPanel";
 import InputPanel from "./InputPanel";
 import MarginChart from "./MarginChart";
 import PresetPicker from "./PresetPicker";
@@ -183,6 +184,7 @@ export default function Calculator() {
           minElevZero={computed.minElevZero}
         />
         <SensitivityBars items={computed.sens} />
+        <DoctorPanel inputs={lastValid} disabled={stale} />
       </main>
     </div>
   );
