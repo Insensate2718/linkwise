@@ -1,0 +1,138 @@
+{"type":"tool","name":"compute_link","input":{}}
+{"type":"text","text":"Need +2.65 d"}
+{"type":"text","text":"B. Test f"}
+{"type":"text","text":"ixes."}
+{"type":"tool","name":"try_change","input":{"changes":{"txPowerW":2}}}
+{"type":"tool","name":"try_change","input":{"changes":{"dataRateBps":4800}}}
+{"type":"tool","name":"try_change","input":{"changes":{"rxAntennaGainDbi":17}}}
+{"type":"tool","name":"try_change","input":{"changes":{"modulation":"bpsk_conv_r12","requiredEbN0Db":4.5}}}
+{"type":"tool","name":"sweep_elevation","input":{"inputs":{"txPowerW":2}}}
+{"type":"text","text":"**Verdict:**"}
+{"type":"text","text":" Your link already closes with"}
+{"type":"text","text":" 7.35 dB of"}
+{"type":"text","text":" margin at 10°. You"}
+{"type":"text","text":" need about 2.65 d"}
+{"type":"text","text":"B more to reach 10 "}
+{"type":"text","text":"dB.\n\n**Limi"}
+{"type":"text","text":"ting factor:** The"}
+{"type":"text","text":" link is power"}
+{"type":"text","text":"-limited. The path"}
+{"type":"text","text":" loss is"}
+{"type":"text","text":" 154"}
+{"type":"text","text":" dB, and the E"}
+{"type":"text","text":"IRP is"}
+{"type":"text","text":" only –"}
+{"type":"text","text":"1 dBW. The "}
+{"type":"text","text":"9600"}
+{"type":"text","text":" bps r"}
+{"type":"text","text":"ate and"}
+{"type":"text","text":" the 2 dB implement"}
+{"type":"text","text":"ation loss take"}
+{"type":"text","text":" a further"}
+{"type":"text","text":" share of the bud"}
+{"type":"text","text":"get.\n\n**Smallest"}
+{"type":"text","text":" change"}
+{"type":"text","text":":"}
+{"type":"text","text":" one change is"}
+{"type":"text","text":" enough.** Each of"}
+{"type":"text","text":" these on"}
+{"type":"text","text":" its own re"}
+{"type":"text","text":"aches "}
+{"type":"text","text":"10 dB:"}
+{"type":"text","text":"\n1. **Add"}
+{"type":"text","text":" rate-1"}
+{"type":"text","text":"/2 conv"}
+{"type":"text","text":"olutional co"}
+{"type":"text","text":"ding.**"}
+{"type":"text","text":" Margin becom"}
+{"type":"text","text":"es 12."}
+{"type":"text","text":"45 dB"}
+{"type":"text","text":" (+5."}
+{"type":"text","text":"1 dB)."}
+{"type":"text","text":" It costs no ext"}
+{"type":"text","text":"ra power or hard"}
+{"type":"text","text":"ware mass. It"}
+{"type":"text","text":" uses my assum"}
+{"type":"text","text":"ed 4.5"}
+{"type":"text","text":" dB required"}
+{"type":"text","text":" Eb/N0"}
+{"type":"text","text":", so check that value"}
+{"type":"text","text":" for your own decoder"}
+{"type":"text","text":".\n2. **"}
+{"type":"text","text":"Raise TX power from"}
+{"type":"text","text":" 1 W to "}
+{"type":"text","text":"2 W.**"}
+{"type":"text","text":" Margin becomes "}
+{"type":"text","text":"10.36 dB"}
+{"type":"text","text":" (+3.01 "}
+{"type":"text","text":"dB). This is real"}
+{"type":"text","text":"istic for a 3"}
+{"type":"text","text":"U CubeSat"}
+{"type":"text","text":", but it draws more"}
+{"type":"text","text":" power.\n3. **"}
+{"type":"text","text":"Drop the data r"}
+{"type":"text","text":"ate to 4800 "}
+{"type":"text","text":"bps.** Margin"}
+{"type":"text","text":" becomes 10.36"}
+{"type":"text","text":" dB (+3."}
+{"type":"text","text":"01 dB). It hal"}
+{"type":"text","text":"ves your throughput"}
+{"type":"text","text":".\n4. **"}
+{"type":"text","text":"Add 3 "}
+{"type":"text","text":"dBi of "}
+{"type":"text","text":"ground antenna gain"}
+{"type":"text","text":", from 14 to"}
+{"type":"text","text":" 17 dBi"}
+{"type":"text","text":".** Margin bec"}
+{"type":"text","text":"omes 10.35"}
+{"type":"text","text":" dB (+3"}
+{"type":"text","text":" dB). This need"}
+{"type":"text","text":"s a bigger or"}
+{"type":"text","text":" better ground ant"}
+{"type":"text","text":"enna."}
+{"type":"text","text":"\n\n**Minim"}
+{"type":"text","text":"um elevation"}
+{"type":"text","text":":** With "}
+{"type":"text","text":"2 W,"}
+{"type":"text","text":" margin is "}
+{"type":"text","text":"8.59 "}
+{"type":"text","text":"dB at "}
+{"type":"text","text":"5° and the"}
+{"type":"text","text":" link closes down to"}
+{"type":"text","text":" 0°. At"}
+{"type":"text","text":" 10° it"}
+{"type":"text","text":" is 10."}
+{"type":"text","text":"36 dB"}
+{"type":"text","text":".\n\n**Ca"}
+{"type":"text","text":"ution:** The result"}
+{"type":"text","text":" depends on the values"}
+{"type":"text","text":" you entered. These"}
+{"type":"text","text":" are the 9."}
+{"type":"text","text":"6 dB required"}
+{"type":"text","text":" Eb/N"}
+{"type":"text","text":"0 (which is"}
+{"type":"text","text":" the textbook fig"}
+{"type":"text","text":"ure for uncoded"}
+{"type":"text","text":" BPSK at a"}
+{"type":"text","text":" bit error rate of"}
+{"type":"text","text":" 1e-5),"}
+{"type":"text","text":" the 0.5 "}
+{"type":"text","text":"dB pointing lo"}
+{"type":"text","text":"ss, and the 1"}
+{"type":"text","text":" dB atmosp"}
+{"type":"text","text":"heric loss. A"}
+{"type":"text","text":" 0.5 d"}
+{"type":"text","text":"B pointing loss is"}
+{"type":"text","text":" optimistic for a t"}
+{"type":"text","text":"umbling C"}
+{"type":"text","text":"ubeSat"}
+{"type":"text","text":", and the "}
+{"type":"text","text":"3 dB"}
+{"type":"text","text":" polarisation"}
+{"type":"text","text":" loss is an"}
+{"type":"text","text":" assumption too"}
+{"type":"text","text":". Re-"}
+{"type":"text","text":"check these before you"}
+{"type":"text","text":" rely on the"}
+{"type":"text","text":" margin."}
+{"type":"done","toolCounts":{"compute_link":1,"try_change":4,"sweep_elevation":1},"model":"claude-sonnet-5-5"}

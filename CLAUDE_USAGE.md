@@ -7,9 +7,9 @@ Tick a feature on the submission form only if this file has a real entry for it.
 | Claude.ai chat | unconfirmed | Ideation: picked this project from the Claude Showcase review | (chat link) |
 | Claude in Chrome | unconfirmed | Read the Claude Showcase gallery while choosing the project; end-to-end test of the deployed site (H5) | |
 | Claude Code | yes | Built the repo from LINKWISE_BUILD_SPEC.md in the VS Code extension | git history |
-| Claude API | | Link Doctor route (/api/doctor) | app/api/doctor/route.ts |
+| Claude API | yes | Link Doctor route (/api/doctor): streaming tool-use loop | app/api/doctor/route.ts, docs/evidence/doctor-live-2026-12-23.ndjson |
 | Claude Agent SDK | | link-doctor CLI optimiser | agent/link-doctor.ts |
-| MCP or connectors | | linkwise-mcp server | mcp/server.ts, .mcp.json |
+| MCP or connectors | yes (Vercel connector) | Vercel connector in Claude Code: found and fixed the Link Doctor 503; linkwise-mcp server (P6) to come | log 2026-12-23; mcp/server.ts, .mcp.json |
 | Skills | | link-budget-review skill | .claude/skills/ |
 | Claude Design | | UI mockup before build (H2) | |
 | Artifacts / Claude Pages | | Published project explainer page (H6) | |
@@ -28,3 +28,5 @@ Tick a feature on the submission form only if this file has a real entry for it.
 - 2026-12-22 · Claude Code: created the public GitHub repo with `gh` and pushed.
 - 2026-12-22 · Claude Code: built the web UI (P3): calculator, presets, collapsible inputs with tooltips, results card, Recharts margin chart, sensitivity bars, share links, localStorage, About page. There was no Claude Design mockup and no frontend-design skill in the session, so Claude Code did the design itself. It checked the page in headless Edge via the DevTools protocol (360 px mobile and desktop, light and dark), which caught a share-link restore bug that it then fixed.
 - 2026-12-22 · Claude Code: wrote the Link Doctor (P5): `app/api/doctor/route.ts` runs a streaming Claude API tool-use loop (Messages API via `@anthropic-ai/sdk`, model from `ANTHROPIC_MODEL`, default `claude-sonnet-5-5`, server-side refusal fallback) over three calculator tools, plus `components/DoctorPanel.tsx`. Tested without a real key: 503, 400, 413 and 429 guards, a clean auth-error stream, and no secrets in the logs. **A diagnosis against the real API has not been run yet.**
+- 2026-12-23 · Claude Code + Vercel connector: the live Link Doctor returned 503. Through the claude.ai Vercel connector, Claude Code listed the project's env vars and deployments and found that `ANTHROPIC_API_KEY` (Production) had been saved about 37 minutes after the current production build. Env vars only reach a build made after they are saved, so it triggered a production redeploy of the same commit. The route then stopped returning 503.
+- 2026-12-23 · Claude API: first real diagnosis on https://linkwise-mu.vercel.app (UHF downlink preset; question: "smallest set of changes for a 10 dB margin at 10°"). The model was `claude-sonnet-5-5`. It made 6 tool calls (compute_link ×1, try_change ×4, sweep_elevation ×1). Every margin it quoted (7.35, 10.36, 10.36, 10.35, 12.45, 8.59 dB) matches `computeLink` exactly. Raw stream: `docs/evidence/doctor-live-2026-12-23.ndjson`. Two fixes followed: a paragraph break between tool rounds, and the `try_change` description now tells the model to use the tabulated Eb/N0 when it switches coding (it had assumed 4.5 dB rather than the table's 4.4).

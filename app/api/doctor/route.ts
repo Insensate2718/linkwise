@@ -99,6 +99,7 @@ async function runDiagnosis(
   const tools: Anthropic.Beta.BetaToolUnion[] = DOCTOR_TOOLS.map((t) => ({ ...t, eager_input_streaming: true }));
 
   let parseRetries = 0;
+  let earlierText = false;
   for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
     const lastRound = round === MAX_TOOL_ROUNDS;
     let sentText = false;
@@ -119,8 +120,11 @@ async function runDiagnosis(
       { signal },
     );
     stream.on("text", (delta) => {
+      // Text from separate rounds (before and after tool calls) gets a paragraph break.
+      const sep = !sentText && earlierText ? "\n\n" : "";
       sentText = true;
-      send({ type: "text", text: delta });
+      earlierText = true;
+      send({ type: "text", text: sep + delta });
     });
     let message: Anthropic.Beta.BetaMessage;
     try {

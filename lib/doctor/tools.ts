@@ -55,7 +55,8 @@ export const DOCTOR_TOOLS = [
     description:
       "Test a fix: apply `changes` to the user's link (optionally on top of `base_changes`) and return the margin before " +
       "and after, the delta in dB and the new status. Use one realistic change per call so each fix has its own number; " +
-      "combine changes in one call to test a package of fixes.",
+      "combine changes in one call to test a package of fixes. To switch modulation or coding, set only `modulation`: " +
+      "the tool then uses LinkWise's tabulated required Eb/N0 for it. Set `requiredEbN0Db` only for a custom value.",
     input_schema: {
       type: "object" as const,
       properties: {
