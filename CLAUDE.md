@@ -27,3 +27,4 @@ Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` befo
 - "Min usable elevation" in the MCP tool means the elevation where margin reaches the input's `targetMarginDb`; 0 dB is reported too.
 - The agent has no cost model: it prefers the fewest, most realistic changes within its CLI constraints.
 - `/api/doctor` streams newline-delimited JSON events (`text`, `tool`, `done`, `error`).
+- `.mcp.json` runs the server with `node --import tsx mcp/server.ts` rather than `npx tsx`, so it works on Windows without a `cmd /c` wrapper. MCP tool logic lives in `mcp/tools.ts` (pure, tested); `mcp/server.ts` only registers it.
