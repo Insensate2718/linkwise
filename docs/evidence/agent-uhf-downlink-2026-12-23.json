@@ -1,0 +1,88 @@
+{
+  "preset": "uhf-downlink",
+  "target": {
+    "marginDb": 10,
+    "elevationDeg": 5
+  },
+  "constraints": {
+    "maxPowerW": 2
+  },
+  "model": "claude-sonnet-5-5",
+  "marginBeforeDb": 5.578845621497239,
+  "changes": [
+    {
+      "field": "modulation",
+      "before": "bpsk_uncoded",
+      "after": "bpsk_rs_conv"
+    },
+    {
+      "field": "requiredEbN0Db",
+      "before": 9.6,
+      "after": 2.5
+    }
+  ],
+  "finalInputs": {
+    "direction": "downlink",
+    "altitudeKm": 500,
+    "elevationDeg": 5,
+    "freqMHz": 437,
+    "txPowerW": 1,
+    "txLineLossDb": 1,
+    "txAntennaGainDbi": 0,
+    "atmLossDb": 1,
+    "polLossDb": 3,
+    "pointingLossDb": 0.5,
+    "rxAntennaGainDbi": 14,
+    "rxLineLossDb": 1.5,
+    "systemNoiseTempK": 500,
+    "dataRateBps": 9600,
+    "modulation": "bpsk_rs_conv",
+    "requiredEbN0Db": 2.5,
+    "implementationLossDb": 2,
+    "targetMarginDb": 10
+  },
+  "finalMarginDb": 12.678845621497238,
+  "targetMet": true,
+  "violation": null,
+  "reasoning": [
+    "Baseline margin at 5° was 5.58 dB, which is 4.42 dB short of the 10 dB target.",
+    "Halving the data rate to 4800 bps only reached 8.59 dB, so it wasn't enough alone.",
+    "Switching to RS+convolutional coding lowers the required Eb/N0 from 9.6 to 2.5 dB. That is a software change.",
+    "Confirmed with compute_link: margin 12.68 dB, which closes with margin.",
+    "Power, antennas and losses are unchanged, and transmit power stays at 1 W (0 dBW), under the 2 W limit."
+  ],
+  "toolCalls": [
+    {
+      "name": "compute_link",
+      "input": {
+        "inputs": {}
+      }
+    },
+    {
+      "name": "try_change",
+      "input": {
+        "changes": {
+          "modulation": "bpsk_rs_conv"
+        }
+      }
+    },
+    {
+      "name": "try_change",
+      "input": {
+        "changes": {
+          "dataRateBps": 4800
+        }
+      }
+    },
+    {
+      "name": "compute_link",
+      "input": {
+        "inputs": {
+          "modulation": "bpsk_rs_conv"
+        }
+      }
+    }
+  ],
+  "turns": 6,
+  "estimatedCostUsd": 0.0193966
+}

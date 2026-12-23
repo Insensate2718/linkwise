@@ -8,7 +8,7 @@ Tick a feature on the submission form only if this file has a real entry for it.
 | Claude in Chrome | unconfirmed | Read the Claude Showcase gallery while choosing the project; end-to-end test of the deployed site (H5) | |
 | Claude Code | yes | Built the repo from LINKWISE_BUILD_SPEC.md in the VS Code extension | git history |
 | Claude API | yes | Link Doctor route (/api/doctor): streaming tool-use loop | app/api/doctor/route.ts, docs/evidence/doctor-live-2026-12-23.ndjson |
-| Claude Agent SDK | | link-doctor CLI optimiser | agent/link-doctor.ts |
+| Claude Agent SDK | yes | link-doctor CLI optimiser | agent/link-doctor.ts, docs/evidence/agent-*.json |
 | MCP or connectors | yes (Vercel connector) | Vercel connector in Claude Code: found and fixed the Link Doctor 503; linkwise-mcp server (P6) to come | log 2026-12-23; mcp/server.ts, .mcp.json |
 | Skills | | link-budget-review skill | .claude/skills/ |
 | Claude Design | | UI mockup before build (H2) | |
@@ -34,3 +34,8 @@ Tick a feature on the submission form only if this file has a real entry for it.
 - 2026-12-23 · Claude Code: wrote the `link-budget-review` skill (P7) in `.claude/skills/`. Its fallback command was tested (Case A without polarisation loss gives 10.35 dB, 3 dB too optimistic). **The trigger test has not been run yet** (it needs a new session).
 - 2026-12-23 · Claude Code: wrote the `link-doctor` agent CLI (P8) on `@anthropic-ai/claude-agent-sdk` (in-process MCP tools, no built-in tools, structured output, $1 budget cap). The CLI recomputes the final proposal with `computeLink`. Argument and key guards were tested. **A run against the real API has not happened yet.**
 - 2026-12-23 · Claude Code: README, `docs/validation.md`, and a Lighthouse pass. Live mobile performance went from 70 to a median of 82 by lazy-loading the chart. Desktop scores 96–98, and accessibility is 100 on both.
+- 2026-12-23 · Claude Agent SDK: first real runs of `link-doctor` (model `claude-sonnet-5-5`).
+  - Spec acceptance (`--preset uhf-uplink --target-margin 10 --at-elevation 5`): the agent measured 21.28 dB and proposed no change. Target met.
+  - Real optimisation (`--preset uhf-downlink --target-margin 10 --at-elevation 5 --max-power-w 2`): baseline 5.58 dB. The agent tested halving the data rate (8.59 dB, not enough) and RS + convolutional coding, then proposed the coding change. The CLI recomputed it at 12.68 dB.
+  - A separate `computeLink` run gives the same values (21.28 and 12.68 dB). Reports: `docs/evidence/agent-uhf-uplink-2026-12-23.json` and `agent-uhf-downlink-2026-12-23.json`.
+  - Problem found along the way: two earlier runs hit the budget cap (estimated about $1 and $2.07). The Agent SDK's Claude Code process had loaded the user's claude.ai connectors mid-run, and their tool definitions pushed one request to about 515k cached tokens. Fixed with `strictMcpConfig: true` and `ENABLE_CLAUDEAI_MCP_SERVERS=false`; the same run then cost about $0.02.

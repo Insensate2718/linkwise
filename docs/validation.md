@@ -53,7 +53,7 @@ Largest difference across all vectors: **0.004 dB** (limit 0.05 dB) and **0.03 k
 
 - **Link Doctor (live, 23 Dec 2026):** a real diagnosis on https://linkwise-mu.vercel.app made 6 calculator calls. Every margin it quoted (7.35, 10.36, 10.36, 10.35, 12.45 and 8.59 dB) matched `computeLink` exactly. Raw stream: [`docs/evidence/doctor-live-2026-12-23.ndjson`](evidence/doctor-live-2026-12-23.ndjson).
 - **MCP server:** called over stdio, `compute_link_budget` with the Case B preset returns 8.38 dB.
-- **Agent CLI:** the CLI recomputes the agent's final proposal with `computeLink` and prints only that margin. The model's own figures are never shown as the result.
+- **Agent CLI:** the CLI recomputes the agent's final proposal with `computeLink` and prints only that margin. The model's own figures are never shown as the result. In the 23 Dec runs, the UHF downlink at 5° went from 5.58 dB to 12.68 dB with RS + convolutional coding, and the UHF uplink was already at 21.28 dB. Both match a separate `computeLink` run. Reports: [`docs/evidence/`](evidence/).
 
 ## 6. Independent spreadsheet check
 

@@ -59,7 +59,7 @@ On Windows, use forward slashes, for example `C:/Users/you/linkwise/mcp/server.t
 npm run doctor -- --preset uhf-downlink --target-margin 10 --at-elevation 5 --max-power-w 2 --json
 ```
 
-The agent's only tools are the LinkWise calculator, with no file or shell access. It may not change the scenario (elevation, frequency, altitude, target), and it respects `--max-power-w`. When it finishes, the CLI recomputes the proposal itself and prints a before/after table and the final margin. `--json` also writes `reports/doctor-<timestamp>.json`.
+The agent's only tools are the LinkWise calculator, with no file or shell access. It may not change the scenario (elevation, frequency, altitude, target), and it respects `--max-power-w`. When it finishes, the CLI recomputes the proposal itself and prints a before/after table and the final margin. `--json` also writes `reports/doctor-<timestamp>.json`. Each run is capped at $1 of API spend by default (`--max-budget-usd` changes it); a typical run costs about $0.02.
 
 ## Validation
 

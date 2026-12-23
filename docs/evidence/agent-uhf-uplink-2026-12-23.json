@@ -1,0 +1,49 @@
+{
+  "preset": "uhf-uplink",
+  "target": {
+    "marginDb": 10,
+    "elevationDeg": 5
+  },
+  "constraints": {},
+  "model": "claude-sonnet-5-5",
+  "marginBeforeDb": 21.278845621497233,
+  "changes": [],
+  "finalInputs": {
+    "direction": "uplink",
+    "altitudeKm": 500,
+    "elevationDeg": 5,
+    "freqMHz": 437,
+    "txPowerW": 25,
+    "txLineLossDb": 2,
+    "txAntennaGainDbi": 14,
+    "atmLossDb": 1,
+    "polLossDb": 3,
+    "pointingLossDb": 0.5,
+    "rxAntennaGainDbi": 0,
+    "rxLineLossDb": 1,
+    "systemNoiseTempK": 1000,
+    "dataRateBps": 1200,
+    "modulation": "bfsk_noncoherent",
+    "requiredEbN0Db": 13.4,
+    "implementationLossDb": 2,
+    "targetMarginDb": 10
+  },
+  "finalMarginDb": 21.278845621497233,
+  "targetMet": true,
+  "violation": null,
+  "reasoning": [
+    "Measured baseline with compute_link: margin is 21.28 dB at 5° elevation, against a 10 dB target.",
+    "The link already closes with 11.28 dB to spare, so no change is needed.",
+    "No edits to coding, data rate, antenna gain, losses or power are required, and the fixed fields are untouched."
+  ],
+  "toolCalls": [
+    {
+      "name": "compute_link",
+      "input": {
+        "inputs": {}
+      }
+    }
+  ],
+  "turns": 3,
+  "estimatedCostUsd": 0.0294325
+}

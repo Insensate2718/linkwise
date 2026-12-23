@@ -27,7 +27,7 @@ import {
  */
 
 const USAGE =
-  "Usage: npm run doctor -- --preset <id> --target-margin <dB> --at-elevation <deg> [--max-power-w <W>] [--json]\n" +
+  "Usage: npm run doctor -- --preset <id> --target-margin <dB> --at-elevation <deg> [--max-power-w <W>] [--max-budget-usd <USD>] [--json]\n" +
   `Presets: ${PRESETS.map((p) => p.id).join(", ")}`;
 
 function fail(message: string, code = 2): never {
@@ -41,6 +41,7 @@ const { values: flags } = parseArgs({
     "target-margin": { type: "string" },
     "at-elevation": { type: "string" },
     "max-power-w": { type: "string" },
+    "max-budget-usd": { type: "string" },
     json: { type: "boolean", default: false },
     help: { type: "boolean", short: "h", default: false },
   },
@@ -58,6 +59,7 @@ const preset = getPreset(flags.preset ?? "") ?? fail(`Unknown or missing --prese
 const targetMarginDb = num("target-margin", flags["target-margin"], true)!;
 const atElevationDeg = num("at-elevation", flags["at-elevation"], true)!;
 const constraints: Constraints = { maxPowerW: num("max-power-w", flags["max-power-w"], false) };
+const maxBudgetUsd = num("max-budget-usd", flags["max-budget-usd"], false) ?? 1;
 
 function buildScenario(): LinkInputs {
   try {
@@ -170,22 +172,37 @@ async function main() {
       model,
       systemPrompt,
       mcpServers: { linkwise: calculator },
+      // Only the calculator: no project/user MCP servers and no claude.ai connectors, whose tool
+      // definitions would otherwise be added to every request (one run grew to ~500k cached tokens).
+      strictMcpConfig: true,
+      env: { ...process.env, ENABLE_CLAUDEAI_MCP_SERVERS: "false" },
       tools: [],
       allowedTools: ["mcp__linkwise__compute_link", "mcp__linkwise__sweep_elevation", "mcp__linkwise__try_change"],
       permissionMode: "dontAsk",
       settingSources: [],
       persistSession: false,
       maxTurns: 20,
-      maxBudgetUsd: 1,
+      maxBudgetUsd,
       outputFormat: { type: "json_schema", schema: proposalSchema },
     },
   })) {
+    if (process.env.LINK_DOCTOR_DEBUG) {
+      mkdirSync("reports", { recursive: true });
+      const m = message as { type: string; subtype?: string; message?: { usage?: unknown; content?: unknown } };
+      const line = { type: m.type, subtype: m.subtype, bytes: JSON.stringify(message).length, usage: m.message?.usage, head: JSON.stringify(m.message?.content ?? message).slice(0, 300) };
+      writeFileSync(join("reports", "debug.jsonl"), JSON.stringify(line) + "\n", { flag: "a" });
+    }
     if (message.type === "assistant") {
       for (const block of message.message.content) {
         if (block.type === "tool_use") console.error(`  → ${block.name.replace("mcp__linkwise__", "")} ${JSON.stringify(block.input)}`);
       }
     } else if (message.type === "result") {
       summary = { turns: message.num_turns, costUsd: message.total_cost_usd };
+      for (const [m, u] of Object.entries(message.modelUsage)) {
+        console.error(
+          `  usage ${m}: in ${u.inputTokens}, cache write ${u.cacheCreationInputTokens}, cache read ${u.cacheReadInputTokens}, out ${u.outputTokens}, ~$${u.costUSD.toFixed(3)}`,
+        );
+      }
       if (message.subtype !== "success") fail(`Agent stopped: ${message.subtype}. ${message.errors.join("; ")}`, 1);
       structured = message.structured_output;
     }
