@@ -58,3 +58,14 @@ Largest difference across all vectors: **0.004 dB** (limit 0.05 dB) and **0.03 k
 ## 6. Independent spreadsheet check
 
 Validation sheet (Claude Sheets, Case A and Case B by hand): _link to be added_.
+
+## 7. Lighthouse (live site, 23 Dec 2026)
+
+Three runs each, from a Windows laptop with headless Edge:
+
+| Profile | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| Desktop | 96–98 | 100 | 100 | 100 |
+| Mobile (simulated slow 4G, 4× CPU slowdown) | 79–93 (median 82) | 100 | 100 | 100 |
+
+The chart library loads only when the chart scrolls near the viewport. Before that change, mobile performance was 70 with 3.2 s of total blocking time. The remaining mobile cost is mainly React hydrating the calculator.
