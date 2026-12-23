@@ -28,3 +28,4 @@ Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` befo
 - The agent has no cost model: it prefers the fewest, most realistic changes within its CLI constraints.
 - `/api/doctor` streams newline-delimited JSON events (`text`, `tool`, `done`, `error`).
 - `.mcp.json` runs the server with `node --import tsx mcp/server.ts` rather than `npx tsx`, so it works on Windows without a `cmd /c` wrapper. MCP tool logic lives in `mcp/tools.ts` (pure, tested); `mcp/server.ts` only registers it.
+- The `link-doctor` agent may not change the scenario (`direction`, `altitudeKm`, `elevationDeg`, `freqMHz`, `targetMarginDb`); its tools refuse such changes and `--max-power-w`. After the agent finishes, the CLI recomputes its proposal with `computeLink` and only prints that margin. It reads `ANTHROPIC_API_KEY` from the environment or `.env.local`, has no built-in tools, and caps spend with `maxBudgetUsd: 1`.
